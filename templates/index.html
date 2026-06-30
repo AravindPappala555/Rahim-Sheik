@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echocardiogram Analysis System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>MT-CNN Cardiac Diagnostics</h1>
+        <p style="margin-bottom: 20px; color: #7f8c8d;">Upload an Echocardiogram video (.avi, .mp4) to initiate the Multi-Task Deep Learning pipeline for automated detection of cardiac abnormalities, view classification, and Ejection Fraction (EF) assessment.</p>
+        
+        {% if error %}
+            <div class="error-msg">{{ error }}</div>
+        {% endif %}
+
+        <form class="upload-form" action="/" method="POST" enctype="multipart/form-data">
+            <div class="file-drop-area">
+                <input type="file" name="file" id="file" required accept=".avi,.mp4,.csv" style="width: 100%;">
+            </div>
+            <button type="submit" class="btn">Start Automated Assessment</button>
+        </form>
+    </div>
+</body>
+</html>

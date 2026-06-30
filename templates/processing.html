@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing | Cardiac Diagnostics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: center;">
+            <div class="spinner"></div>
+            <h2>Analyzing Echocardiogram...</h2>
+            <p style="color: #7f8c8d;">Please wait. The deep learning pipeline takes approximately 45-60 seconds.</p>
+        </div>
+
+        <div class="terminal" id="log-console">
+            </div>
+    </div>
+
+    <script>
+        const taskId = "{{ task_id }}";
+        const logConsole = document.getElementById('log-console');
+
+        function pollStatus() {
+            fetch(`/status/${taskId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'completed') {
+                        window.location.href = `/results/${taskId}`;
+                    } else if (data.logs) {
+                        logConsole.innerHTML = data.logs.join('<br>');
+                        logConsole.scrollTop = logConsole.scrollHeight; // Auto-scroll to bottom
+                    }
+                })
+                .catch(error => console.error("Polling error:", error));
+        }
+
+        setInterval(pollStatus, 2000);
+        pollStatus(); 
+    </script>
+</body>
+</html>
